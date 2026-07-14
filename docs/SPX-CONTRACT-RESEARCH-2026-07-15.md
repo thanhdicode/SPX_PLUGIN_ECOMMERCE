@@ -19,6 +19,37 @@ responses.
   `user_secret`, and links to an internal API documentation system. The linked
   documentation is not publicly authorized and was not bypassed.
 
+## Sanitized signed verification result
+
+A single read-only Account Verify probe was made against each official SPX
+gateway using the customer-supplied credential set. No credential, signature,
+request body, ID or raw response was logged or stored.
+
+- Sandbox returned HTTP 200 with `ret_code=1005`, confirming that the App ID is
+  not registered in that environment.
+- Production returned HTTP 200 with `ret_code=0`. This confirms the production
+  host, header names, JSON signing bytes and HMAC-SHA256 implementation currently
+  used by `SPX_Request_Signer`.
+- Production returned `data.match_result=false`. The App credential is accepted,
+  but the supplied User ID/User Secret pair is not currently matched. Production
+  verification must therefore remain fail-closed until SPX supplies or
+  regenerates the correct User Secret.
+
+## Shopee Open Platform hypothesis
+
+The supplied credential shape alone does not establish that it is a Shopee Open
+Platform credential. Direct evidence points to the independent SPX Open API:
+
+- The official SPX gateway accepts the `app-id`, `check-sign`, `timestamp` and
+  `random-num` envelope.
+- The official SPX web application uses `user_id` and `user_secret` fields.
+- The proposed Shopee path `/api/v2/logistics/channel/get` returns 404. Shopee's
+  actual Open Platform logistics API uses a separate partner authorization and
+  shop access-token lifecycle.
+- The unverified host `openplatform.spx.vn` did not connect and is not used.
+
+The SPX credential was intentionally not sent to any Shopee Open Platform host.
+
 ## Public code survey
 
 - GitHub/Sourcegraph searches found no public source containing the Vietnam
@@ -48,6 +79,7 @@ scrapers are never used to infer signing, create or cancellation behaviour.
 
 - Official SPX terms: https://spx.vn/vi/dieu-khoan-su-dung.html
 - Official SPX web application: https://spx.vn/
+- Official Google Play listing (support contact): https://play.google.com/store/apps/details?id=com.shopee.spx.vn.express
 - Vietnam public tracking example: https://gist.github.com/azurenekowo/0a388f3addc56d82daaf886aad94fa53
 - Indonesia public tracking project: https://github.com/fyvri/shopee-express-waybill
 - Malaysia public tracking project: https://github.com/WizisCool/spx-tracking

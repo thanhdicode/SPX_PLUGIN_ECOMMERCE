@@ -14,7 +14,7 @@
 | Frontend request after activation | Pass — HTTP 200, no PHP fatal/warning |
 | ZIP exclusion audit | Pass — 146 entries, no vendor/tests/dev/cache/logs/credentials |
 | PHPStan level 5 | Not clean — 103 findings, mainly legacy source and incomplete Blocks/Action Scheduler stubs |
-| Signed account verification | Pending — local ignored credential file is not populated |
+| Signed account verification | Partial pass — Production accepts the signed envelope (`ret_code=0`) but `match_result=false`; Sandbox rejects the App ID |
 | Contract/UAT/Playwright network flows | Blocked — authorized operation fixtures and staging are not supplied |
 
 Minimum-matrix testing found and fixed an Action Scheduler initialization-order SQL error; the rebuilt ZIP was reinstalled and the subsequent WooCommerce 5.6 smoke/log check passed.
