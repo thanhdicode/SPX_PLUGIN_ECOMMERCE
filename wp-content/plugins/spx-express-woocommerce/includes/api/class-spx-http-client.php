@@ -45,10 +45,11 @@ final class SPX_HTTP_Client implements SPX_Http_Client_Interface {
 		if ( ! $this->config->has_required_credentials() ) {
 			return SPX_API_Response::config_error( 'missing_credentials', __( 'SPX API credentials are not configured.', 'spx-express-woocommerce' ) );
 		}
-		if ( ! SPX_Environment::contract_verified() ) {
+		$bootstrap = SPX_Production_Gate::BOOTSTRAP_OPERATION === $operation;
+		if ( ! $bootstrap && ! SPX_Environment::contract_verified() ) {
 			return SPX_API_Response::config_error( 'contract_unverified', __( 'Contract API SPX chưa được xác minh; kết nối mạng đang bị khóa.', 'spx-express-woocommerce' ) );
 		}
-		if ( ! SPX_Environment::operation_verified( $operation ) ) {
+		if ( ! $bootstrap && ! SPX_Environment::operation_verified( $operation ) ) {
 			return SPX_API_Response::config_error( 'operation_unverified', __( 'Operation API SPX này chưa được xác minh trong contract.', 'spx-express-woocommerce' ) );
 		}
 		if ( ! SPX_Circuit_Breaker::allowed( $environment, $operation ) ) {

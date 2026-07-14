@@ -46,16 +46,17 @@ final class SPX_Production_Gate {
 		if ( empty( $ctx['home_https'] ) || empty( $ctx['site_https'] ) ) { return self::deny( 'https_required' ); }
 		if ( empty( $ctx['has_credentials'] ) ) { return self::deny( 'missing_credentials' ); }
 		if ( '' === (string) ( $ctx['host'] ?? '' ) ) { return self::deny( 'host_unresolved' ); }
-		if ( empty( $ctx['contract_verified'] ) ) { return self::deny( 'contract_unverified' ); }
-
 		if ( self::BOOTSTRAP_OPERATION === $operation ) {
-			// Bootstrap: allowed pre-marker, but only from an explicit admin HTTPS request.
+			// Read-only bootstrap runs before a contract/verification marker exists,
+			// but only from an explicit administrator HTTPS request.
 			if ( ! empty( $ctx['cron'] ) ) { return self::deny( 'cron_forbidden' ); }
 			if ( ! empty( $ctx['frontend'] ) ) { return self::deny( 'frontend_forbidden' ); }
 			if ( empty( $ctx['admin'] ) ) { return self::deny( 'admin_context_required' ); }
 			if ( empty( $ctx['is_ssl'] ) ) { return self::deny( 'insecure_request' ); }
 			return self::allow();
 		}
+
+		if ( empty( $ctx['contract_verified'] ) ) { return self::deny( 'contract_unverified' ); }
 
 		// All other operations require a valid, matching verification marker.
 		$fingerprint = (string) ( $ctx['fingerprint'] ?? '' );

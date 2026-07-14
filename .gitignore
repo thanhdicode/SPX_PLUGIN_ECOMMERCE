@@ -1,6 +1,7 @@
 # Local credentials and key material.
 .env
 **/.env
+.spx-credentials.local.json
 *.pem
 *.key
 *.p12

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Cho phép thao tác Account Verify read-only khởi tạo verification marker trước khi contract marker tồn tại; các operation còn lại vẫn fail-closed.
+- Hoàn thiện adapter label/cancel bằng service có sẵn, vẫn bắt buộc operation allowlist và cancel reason từ contract.
+- Thêm unit test cho production bootstrap gate và công cụ probe credential local không log secret.
+
 ## 1.0.0-rc.1
 
 - Thêm ba môi trường tách biệt, contract operation allowlist, production state/readiness và secret AEAD.

@@ -3,7 +3,7 @@
 | Check | Result |
 |---|---|
 | PHP 7.2 syntax lint, all PHP source/tests | Pass |
-| PHPUnit 8.5.53 on PHP 7.2 | Pass — 4 tests, 9 assertions |
+| PHPUnit 8.5.53 on PHP 7.2 | Pass — 7 tests, 14 assertions |
 | PHPCompatibilityWP `testVersion=7.2-` | Pass — 0 violations |
 | Core fail-closed smoke on PHP 7.2 | Pass |
 | WordPress 5.6 + WooCommerce 5.6.0 + PHP 7.2 ZIP install/activation | Pass |
@@ -14,7 +14,8 @@
 | Frontend request after activation | Pass — HTTP 200, no PHP fatal/warning |
 | ZIP exclusion audit | Pass — 146 entries, no vendor/tests/dev/cache/logs/credentials |
 | PHPStan level 5 | Not clean — 103 findings, mainly legacy source and incomplete Blocks/Action Scheduler stubs |
-| Contract/UAT/Playwright network flows | Blocked — official contract, credentials and staging not supplied |
+| Signed account verification | Pending — local ignored credential file is not populated |
+| Contract/UAT/Playwright network flows | Blocked — authorized operation fixtures and staging are not supplied |
 
 Minimum-matrix testing found and fixed an Action Scheduler initialization-order SQL error; the rebuilt ZIP was reinstalled and the subsequent WooCommerce 5.6 smoke/log check passed.
 

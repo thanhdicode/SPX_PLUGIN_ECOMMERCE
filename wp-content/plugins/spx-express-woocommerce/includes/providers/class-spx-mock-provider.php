@@ -20,7 +20,7 @@ final class SPX_Mock_Provider implements SPX_Shipping_Provider_Interface {
 		);
 	}
 
-	public function cancel_shipment( string $tracking_number ): array {
+	public function cancel_shipment( string $tracking_number, string $reason = '' ): array {
 		return array( 'success' => true, 'tracking_number' => sanitize_text_field( $tracking_number ), 'status' => 'cancelled' );
 	}
 
@@ -32,4 +32,3 @@ final class SPX_Mock_Provider implements SPX_Shipping_Provider_Interface {
 		return array( 'success' => false, 'message' => __( 'Mock mode does not generate shipping labels.', 'spx-express-woocommerce' ) );
 	}
 }
-

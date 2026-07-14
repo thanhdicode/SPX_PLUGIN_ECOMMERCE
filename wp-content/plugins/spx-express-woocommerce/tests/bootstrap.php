@@ -7,3 +7,4 @@ require_once dirname( __DIR__ ) . '/includes/shipment/class-spx-shipment-state.p
 require_once dirname( __DIR__ ) . '/includes/production/class-spx-secret-storage.php';
 require_once dirname( __DIR__ ) . '/includes/api/interface-spx-carrier-client.php';
 require_once dirname( __DIR__ ) . '/includes/api/class-spx-mock-carrier-client.php';
+require_once dirname( __DIR__ ) . '/includes/production/class-spx-production-gate.php';

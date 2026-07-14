@@ -1,11 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Production SPX provider. The API foundation (config/signer/http/response/
- * account service) is available and tested, but the shipment/rate operations are
- * intentionally NOT implemented in this phase and return a controlled error.
- */
+/** Environment-bound adapter for the SPX application services. */
 final class SPX_Api_Provider implements SPX_Shipping_Provider_Interface {
 	/** @var SPX_Account_Service|null */
 	private $account_service;
@@ -29,13 +25,6 @@ final class SPX_Api_Provider implements SPX_Shipping_Provider_Interface {
 	public static function for_environment( string $environment ): SPX_Api_Provider { return new self( null, null, null, null, $environment ); }
 	private function config(): SPX_API_Config { return SPX_API_Config::for_environment( $this->environment ); }
 
-	private function unavailable(): array {
-		return array(
-			'success' => false,
-			'message' => __( 'SPX API method chưa được triển khai trong phase hiện tại.', 'spx-express-woocommerce' ),
-		);
-	}
-
 	public function calculate_rate( array $shipment ): array {
 		$service = $this->rate_service ?: new SPX_Rate_Service( $this->config() );
 		return $service->calculate( $shipment );
@@ -50,6 +39,25 @@ final class SPX_Api_Provider implements SPX_Shipping_Provider_Interface {
 			? $service->get_by_tracking_number( $tracking_number )
 			: $service->get_by_client_order_id( $tracking_number );
 	}
-	public function cancel_shipment( string $tracking_number ): array { return $this->unavailable(); }
-	public function get_label( string $tracking_number ): array { return $this->unavailable(); }
+	public function cancel_shipment( string $tracking_number, string $reason = '' ): array {
+		$tracking_number = strtoupper( trim( $tracking_number ) );
+		$service = new SPX_Cancel_Service( $this->config() );
+		$results = $service->cancel( array( $tracking_number ), $reason );
+		return isset( $results[ $tracking_number ] ) ? $results[ $tracking_number ] : array(
+			'success'    => false,
+			'state'      => 'failed',
+			'error_code' => 'missing_result',
+			'message'    => __( 'SPX did not return a matching cancel result.', 'spx-express-woocommerce' ),
+		);
+	}
+	public function get_label( string $tracking_number ): array {
+		$tracking_number = strtoupper( trim( $tracking_number ) );
+		$service = new SPX_Label_Service( $this->config() );
+		$results = $service->get_shipping_labels( array( $tracking_number ) );
+		return isset( $results[ $tracking_number ] ) ? $results[ $tracking_number ] : array(
+			'success'    => false,
+			'error_code' => 'missing_result',
+			'message'    => __( 'SPX did not return a matching label result.', 'spx-express-woocommerce' ),
+		);
+	}
 }
