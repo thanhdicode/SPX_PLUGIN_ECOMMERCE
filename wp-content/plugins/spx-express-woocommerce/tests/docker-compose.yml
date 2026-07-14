@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mysql:8.0
+    environment: { MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: wordpress, MYSQL_USER: wordpress, MYSQL_PASSWORD: wordpress }
+    healthcheck: { test: [CMD, mysqladmin, ping, -h, localhost, -proot], interval: 5s, timeout: 3s, retries: 30 }
+  wp56:
+    image: wordpress:5.6-php7.2-apache
+    depends_on: { db: { condition: service_healthy } }
+    environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wordpress, WORDPRESS_DB_PASSWORD: wordpress, WORDPRESS_DB_NAME: wordpress }
+    volumes: ["..:/var/www/html/wp-content/plugins/spx-express-woocommerce"]
+    ports: ["8056:80"]
+  wp74:
+    image: wordpress:6.4-php7.4-apache
+    depends_on: { db: { condition: service_healthy } }
+    environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wordpress, WORDPRESS_DB_PASSWORD: wordpress, WORDPRESS_DB_NAME: wordpress, WORDPRESS_TABLE_PREFIX: wp74_ }
+    volumes: ["..:/var/www/html/wp-content/plugins/spx-express-woocommerce"]
+    ports: ["8074:80"]
+  wp82:
+    image: wordpress:php8.2-apache
+    depends_on: { db: { condition: service_healthy } }
+    environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wordpress, WORDPRESS_DB_PASSWORD: wordpress, WORDPRESS_DB_NAME: wordpress, WORDPRESS_TABLE_PREFIX: wp82_ }
+    volumes: ["..:/var/www/html/wp-content/plugins/spx-express-woocommerce"]
+    ports: ["8082:80"]
+  wp83:
+    image: wordpress:php8.3-apache
+    depends_on: { db: { condition: service_healthy } }
+    environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wordpress, WORDPRESS_DB_PASSWORD: wordpress, WORDPRESS_DB_NAME: wordpress, WORDPRESS_TABLE_PREFIX: wp83_ }
+    volumes: ["..:/var/www/html/wp-content/plugins/spx-express-woocommerce"]
+    ports: ["8083:80"]

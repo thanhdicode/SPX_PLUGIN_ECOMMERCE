@@ -1,0 +1,21 @@
+{
+  "name": "clean-room/spx-express-woocommerce",
+  "description": "Clean-room SPX Express integration for WooCommerce",
+  "type": "wordpress-plugin",
+  "require": { "php": ">=7.2" },
+  "require-dev": {
+    "phpunit/phpunit": "^8.5 || ^9.6",
+    "squizlabs/php_codesniffer": "^3.7",
+    "wp-coding-standards/wpcs": "^3.0",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"php-stubs/woocommerce-stubs": "^4.0",
+    "phpstan/phpstan": "^1.10",
+    "szepeviktor/phpstan-wordpress": "^1.3"
+  },
+  "scripts": {
+    "test": "phpunit -c phpunit.xml.dist",
+    "lint": "phpcs -q",
+    "analyse": "phpstan analyse --memory-limit=1G"
+  },
+  "config": { "platform": { "php": "7.2.5" }, "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": true }, "sort-packages": true }
+}

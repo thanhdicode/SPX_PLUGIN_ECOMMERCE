@@ -1,0 +1,8 @@
+includes:
+  - vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+  level: 5
+  paths: [includes, spx-express-woocommerce.php]
+  scanFiles:
+    - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+  excludePaths: [vendor, tests]

@@ -1,0 +1,10 @@
+# Changelog
+
+## 1.0.0-rc.1
+
+- Thêm ba môi trường tách biệt, contract operation allowlist, production state/readiness và secret AEAD.
+- Thêm schema/domain shipment, nhiều kho/routing/snapshot, address index, audit và webhook receipts.
+- Hợp nhất preview/create/automatic/bulk/reconcile; thêm locks, retry/backoff và fee/COD fields riêng.
+- Nâng rate orchestrator, virtual-only guard, legacy fixed fallback, admin draft, HPOS columns/status.
+- Backend PDF label stream, cancel reason contract, tracking state/fee sync và webhook fail-closed.
+- Thêm PHPUnit/PHPCS/PHPStan/Playwright scaffolding, tài liệu security/UAT/blocker/release.
