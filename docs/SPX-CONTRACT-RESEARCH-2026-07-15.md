@@ -35,6 +35,24 @@ request body, ID or raw response was logged or stored.
   verification must therefore remain fail-closed until SPX supplies or
   regenerates the correct User Secret.
 
+A later profile screenshot supplied the account's distinct User ID and user-level
+Secret Key (rather than the Account/Shop ID used in the first attempt). A second
+sanitized probe returned HTTP 200, `ret_code=0`, and `match_result=true`. No
+credential value was persisted or logged.
+
+Additional read-only Production probes confirmed:
+
+- `batch_check_order`: HTTP 200, root `ret_code=0`, one priced order, no failures,
+  and raw estimated fee `22000`. This validates VND unit mode with multiplier 1.
+- `batch_search_order`: HTTP 200 and root `ret_code=0`; a guaranteed nonexistent
+  merchant reference produced per-order `ret_code=13251`.
+- `batch_get_shipping_label`: HTTP 200 and root `ret_code=0`; a guaranteed
+  nonexistent tracking number produced per-order `ret_code=13201` and no link.
+
+No Create or Cancel request was made. The visible account status was
+`User Verification: Pending Submit`, and no valid test sender/recipient shipment
+was supplied.
+
 ## Shopee Open Platform hypothesis
 
 The supplied credential shape alone does not establish that it is a Shopee Open

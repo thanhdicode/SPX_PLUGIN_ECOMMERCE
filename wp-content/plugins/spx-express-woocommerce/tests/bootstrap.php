@@ -8,3 +8,5 @@ require_once dirname( __DIR__ ) . '/includes/production/class-spx-secret-storage
 require_once dirname( __DIR__ ) . '/includes/api/interface-spx-carrier-client.php';
 require_once dirname( __DIR__ ) . '/includes/api/class-spx-mock-carrier-client.php';
 require_once dirname( __DIR__ ) . '/includes/production/class-spx-production-gate.php';
+require_once dirname( __DIR__ ) . '/includes/api/class-spx-api-error-mapper.php';
+require_once dirname( __DIR__ ) . '/includes/api/class-spx-api-response.php';

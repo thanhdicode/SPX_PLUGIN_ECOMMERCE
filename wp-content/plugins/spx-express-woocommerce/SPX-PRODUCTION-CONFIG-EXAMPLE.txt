@@ -1,0 +1,12 @@
+// Add these lines to wp-config.php above "That's all, stop editing".
+// This allowlist contains only operations verified by sanitized, read-only
+// Production probes on 2026-07-15. It intentionally excludes create, cancel
+// and webhook processing.
+define( 'SPX_CONTRACT_VERIFIED', true );
+define( 'SPX_CONTRACT_VERSION', 'spx-vn-live-2026-07-15-r1' );
+define( 'SPX_CONTRACT_OPERATIONS', 'account_verify,rate,search,tracking,label,reconciliation' );
+define( 'SPX_RATE_FEE_UNIT', 'verified_vnd' );
+define( 'SPX_RATE_FEE_MULTIPLIER', 1 );
+
+// Never place credentials in this file or commit them to source control.
+// Enter them through the encrypted plugin settings or server-managed secrets.

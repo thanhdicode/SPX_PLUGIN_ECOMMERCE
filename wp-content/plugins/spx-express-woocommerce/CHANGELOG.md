@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-rc.2
 
 - Cho phép thao tác Account Verify read-only khởi tạo verification marker trước khi contract marker tồn tại; các operation còn lại vẫn fail-closed.
 - Hoàn thiện adapter label/cancel bằng service có sẵn, vẫn bắt buộc operation allowlist và cancel reason từ contract.
 - Thêm unit test cho production bootstrap gate và công cụ probe credential local không log secret.
+- Thêm sanitized live fixtures và allowlist cấu hình mẫu cho Verify, Rate, Search/Tracking/Reconcile và Label đã được xác minh Production.
 
 ## 1.0.0-rc.1
 

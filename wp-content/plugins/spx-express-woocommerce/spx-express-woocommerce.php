@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SPX Express for WooCommerce
  * Description: Tích hợp SPX Express cho WooCommerce với quản lý kho, báo giá, vận đơn, tracking và production fail-closed.
- * Version: 1.0.0-rc.1
+ * Version: 1.0.0-rc.2
  * Requires PHP: 7.2
  * Requires at least: 5.6
  * WC requires at least: 5.6
@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SPX_WC_VERSION', '1.0.0-rc.1' );
+define( 'SPX_WC_VERSION', '1.0.0-rc.2' );
 define( 'SPX_WC_FILE', __FILE__ );
 define( 'SPX_WC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SPX_WC_URL', plugin_dir_url( __FILE__ ) );
